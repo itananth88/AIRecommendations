@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="anandan_ai_embeddings" resource="default" engine="innodb" comment="AI Product Embeddings">
+        <column xsi:type="int" name="entity_id" nullable="false" identity="true" unsigned="true" comment="ID" />
+        <column xsi:type="int" name="product_id" nullable="false" comment="Product ID"/>
+        <column xsi:type="text" name="embedding" nullable="false" comment="Embedding JSON"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="PRODUCT_ID_UNIQUE">
+            <column name="product_id"/>
+        </constraint>
+    </table>
+</schema>

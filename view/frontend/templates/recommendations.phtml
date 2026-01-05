@@ -1,0 +1,26 @@
+<?php
+$recommended = $block->getRecommendedProducts();
+if (empty($recommended)) return;
+?>
+<div class="ai-recommendations">
+    <h3><?= __("AI Recommended Products") ?></h3>
+    <div class="products wrapper grid products-grid">
+        <ol class="products list items product-items container-products-switch sj category_page_grid_5" data-view-mode="5">
+        <?php foreach ($recommended as $product): ?>
+            <div class="product-item">
+                <a href="<?= $product->getProductUrl(); ?>">
+                    <img src="<?= $block->getUrl('media/catalog/product') . $product->getThumbnail(); ?>" alt="<?= $product->getName(); ?>" />
+                    <p><?= $product->getName(); ?></p>
+                </a>
+            </div>
+        <?php endforeach; ?>
+		</ol>
+    </div>
+</div>
+
+<style>
+.ai-recommendations { margin-top: 40px; }
+.products-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.product-item { width: 20%; text-align: center; }
+.product-item img { max-width: 100%; border-radius: 8px; }
+</style>
